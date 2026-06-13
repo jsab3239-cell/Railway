@@ -16,8 +16,8 @@ RUN apt-get update && apt-get upgrade -y && \
     &> /dev/null || true # Prevents minor package warnings from failing the build
 
 # Create a custom wrapper for Chromium to bypass the sandbox error
-RUN echo '#!/bin/bash\nexec chromium --no-sandbox --disable-gpu "$@"' > /usr/usr/local/bin/chromium-browser && \
-    chmod +x /usr/usr/local/bin/chromium-browser
+RUN echo '#!/bin/bash\nexec chromium --no-sandbox --disable-gpu "$@"' > /usr/local/bin/chromium-browser && \
+    chmod +x /usr/local/bin/chromium-browser
 
 # Set up the startup script for VNC and noVNC web interface
 RUN echo '#!/bin/bash\n\
